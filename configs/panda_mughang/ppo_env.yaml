@@ -1,0 +1,1145 @@
+decimation: 24
+scene:
+  num_envs: 1024
+  env_spacing: 2.0
+  terrain: null
+  entities:
+    robot:
+      init_state:
+        pos: !!python/tuple
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - &id001 !!python/object/apply:numpy.dtype
+            args:
+            - f8
+            - false
+            - true
+            state: !!python/tuple
+            - 3
+            - <
+            - null
+            - null
+            - null
+            - -1
+            - -1
+            - 0
+          - !!binary |
+            kpmZmZmZub8=
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - *id001
+          - !!binary |
+            AAAAAAAAgLw=
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - *id001
+          - !!binary |
+            mLC0bbQ5hT8=
+        rot: !!python/tuple
+        - 0.9999004300235135
+        - 0.002430270703062921
+        - 0.013900456167362336
+        - -3.378523537793679e-05
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          joint1: 0.0
+          joint2: -0.4
+          joint3: 0.0
+          joint4: -2.1
+          joint5: 0.0
+          joint6: 1.7
+          joint7: 0.7854
+          finger_joint1: 0.04
+          finger_joint2: 0.04
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.robots.panda.model.placed_spec ''
+      articulation:
+        actuators: !!python/tuple
+        - target_names_expr: !!python/tuple
+          - joint[1-7]
+          transmission_type: !!python/object/apply:mjlab.actuator.actuator.TransmissionType
+          - joint
+          armature: null
+          frictionloss: null
+          viscous_damping: null
+          delay_min_lag: 0
+          delay_max_lag: 0
+          delay_hold_prob: 0.0
+          delay_update_period: 0
+          delay_per_env_phase: true
+          command_field: null
+        - target_names_expr: !!python/tuple
+          - finger_joint[12]
+          transmission_type: !!python/object/apply:mjlab.actuator.actuator.TransmissionType
+          - joint
+          armature: null
+          frictionloss: null
+          viscous_damping: null
+          delay_min_lag: 0
+          delay_max_lag: 0
+          delay_hold_prob: 0.0
+          delay_update_period: 0
+          delay_per_env_phase: true
+          command_field: null
+        soft_joint_pos_limit_factor: 1.0
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+    table:
+      init_state:
+        pos: !!python/tuple
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - *id001
+          - !!binary |
+            1gKiVmEQ4T8=
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - *id001
+          - !!binary |
+            UfwAPjLKyj8=
+        - !!python/object/apply:numpy._core.multiarray.scalar
+          - *id001
+          - !!binary |
+            AAAAAAAAAAA=
+        rot: !!python/tuple
+        - -0.010515001736260915
+        - 0.0
+        - 0.0
+        - 0.999944715841074
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          .*: 0.0
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.scenes.workcell.make_spec ''
+      articulation: null
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+    ground:
+      init_state:
+        pos: !!python/tuple
+        - 0.0
+        - 0.0
+        - -0.8
+        rot: !!python/tuple
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          .*: 0.0
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.scenes.robosuite_table.ground_spec ''
+      articulation: null
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+    room:
+      init_state:
+        pos: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        rot: !!python/tuple
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          .*: 0.0
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.scenes.workcell.make_spec ''
+      articulation: null
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+    mug:
+      init_state:
+        pos: !!python/tuple
+        - 0.35
+        - -0.12
+        - 0.0430880482
+        rot: !!python/tuple
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          .*: 0.0
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.tasks.mug_hang.props.mug_spec ''
+      articulation: null
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+    tree:
+      init_state:
+        pos: !!python/tuple
+        - 0.35
+        - 0.16
+        - 0.096
+        rot: !!python/tuple
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+        lin_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        ang_vel: !!python/tuple
+        - 0.0
+        - 0.0
+        - 0.0
+        joint_pos:
+          .*: 0.0
+        joint_vel:
+          .*: 0.0
+      spec_fn: !!python/name:clab.tasks.mug_hang.props.tree_spec ''
+      articulation: null
+      sort_actuators: false
+      lights: !!python/tuple []
+      cameras: !!python/tuple []
+      textures: !!python/tuple []
+      materials: !!python/tuple []
+      meshes: !!python/tuple []
+      collisions: !!python/tuple []
+  sensors: !!python/tuple
+  - name: left_finger_contact
+    primary:
+      mode: body
+      pattern: left_finger
+      entity: robot
+      exclude: !!python/tuple []
+    secondary:
+      mode: body
+      pattern: mug
+      entity: mug
+      exclude: !!python/tuple []
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  - name: right_finger_contact
+    primary:
+      mode: body
+      pattern: right_finger
+      entity: robot
+      exclude: !!python/tuple []
+    secondary:
+      mode: body
+      pattern: mug
+      entity: mug
+      exclude: !!python/tuple []
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  - name: mug_tree_contact
+    primary:
+      mode: body
+      pattern: mug
+      entity: mug
+      exclude: !!python/tuple []
+    secondary:
+      mode: body
+      pattern: tree
+      entity: tree
+      exclude: !!python/tuple []
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  - name: mug_table_contact
+    primary:
+      mode: body
+      pattern: mug
+      entity: mug
+      exclude: !!python/tuple []
+    secondary:
+      mode: body
+      pattern: table
+      entity: table
+      exclude: !!python/tuple []
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  - name: mug_robot_contact
+    primary:
+      mode: body
+      pattern: mug
+      entity: mug
+      exclude: !!python/tuple []
+    secondary:
+      mode: subtree
+      pattern: link0
+      entity: robot
+      exclude: !!python/tuple []
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  - name: robot_contact
+    primary:
+      mode: subtree
+      pattern: link0
+      entity: robot
+      exclude: !!python/tuple []
+    secondary: null
+    fields: !!python/tuple
+    - found
+    - dist
+    reduce: mindist
+    num_slots: 1
+    secondary_policy: first
+    track_air_time: false
+    global_frame: false
+    history_length: 0
+    debug: false
+  extent: null
+  spec_fn: null
+observations:
+  actor:
+    terms:
+      mug_in_tree_frame:
+        func: &id002 !!python/name:clab.observations.state.relative_pose ''
+        params:
+          target: mug
+          reference: tree
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      previous_actions:
+        func: &id003 !!python/name:clab.observations.state.previous_actions ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_pos:
+        func: &id004 !!python/name:clab.observations.state.joint_pos ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      ee_in_base_frame:
+        func: *id002
+        params:
+          target: robot
+          target_body: link7
+          reference: robot
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      mug_in_ee_frame:
+        func: *id002
+        params:
+          target: mug
+          reference: robot
+          reference_body: link7
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      tree_in_ee_frame:
+        func: *id002
+        params:
+          target: tree
+          reference: robot
+          reference_body: link7
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      handle_to_hang_target:
+        func: &id008 !!python/name:clab.tasks.mug_hang.mdp.handle_to_hang_target ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+    concatenate_terms: true
+    concatenate_dim: -1
+    enable_corruption: false
+    history_length: 5
+    flatten_history_dim: true
+    nan_policy: error
+    nan_check_per_term: false
+  critic:
+    terms:
+      mug_in_tree_frame:
+        func: *id002
+        params:
+          target: mug
+          reference: tree
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      previous_actions:
+        func: *id003
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_pos:
+        func: *id004
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      ee_in_base_frame:
+        func: *id002
+        params:
+          target: robot
+          target_body: link7
+          reference: robot
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      mug_in_ee_frame:
+        func: *id002
+        params:
+          target: mug
+          reference: robot
+          reference_body: link7
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      tree_in_ee_frame:
+        func: *id002
+        params:
+          target: tree
+          reference: robot
+          reference_body: link7
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      time_left:
+        func: !!python/name:clab.observations.state.time_left ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_vel:
+        func: !!python/name:clab.observations.state.joint_vel ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      ee_velocity_base:
+        func: &id005 !!python/name:clab.observations.state.velocity ''
+        params:
+          entity: robot
+          body: link7
+          reference: robot
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      mug_velocity_base:
+        func: *id005
+        params:
+          entity: mug
+          reference: robot
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      robot_friction:
+        func: &id006 !!python/name:clab.observations.state.geom_friction ''
+        params:
+          entity: robot
+          names: !!python/tuple
+          - link0_collision
+          - link1_collision
+          - link2_collision
+          - link3_collision
+          - link4_collision
+          - link5_0_collision
+          - link5_1_collision
+          - link5_2_collision
+          - link6_collision
+          - link7_collision
+          - hand_collision
+          - left_finger_collision
+          - left_finger_pad_1_collision
+          - left_finger_pad_2_collision
+          - left_finger_pad_3_collision
+          - left_finger_pad_4_collision
+          - left_finger_pad_5_collision
+          - right_finger_collision
+          - right_finger_pad_1_collision
+          - right_finger_pad_2_collision
+          - right_finger_pad_3_collision
+          - right_finger_pad_4_collision
+          - right_finger_pad_5_collision
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      mug_friction:
+        func: *id006
+        params:
+          entity: mug
+          names: !!python/tuple
+          - mug_collision_0
+          - mug_collision_1
+          - mug_collision_2
+          - mug_collision_3
+          - mug_collision_4
+          - mug_collision_5
+          - mug_collision_6
+          - mug_collision_7
+          - mug_collision_8
+          - mug_collision_9
+          - mug_collision_10
+          - mug_collision_11
+          - mug_collision_12
+          - mug_collision_13
+          - mug_collision_14
+          - mug_collision_15
+          - mug_collision_16
+          - mug_collision_17
+          - mug_collision_18
+          - mug_collision_19
+          - mug_collision_20
+          - mug_collision_21
+          - mug_collision_22
+          - mug_collision_23
+          - mug_collision_24
+          - mug_collision_25
+          - mug_collision_26
+          - mug_collision_27
+          - mug_collision_28
+          - mug_collision_29
+          - mug_collision_30
+          - mug_collision_31
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      tree_friction:
+        func: *id006
+        params:
+          entity: tree
+          names: !!python/tuple
+          - tree_base_collision
+          - tree_post_collision
+          - tree_branch_collision
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      table_friction:
+        func: *id006
+        params:
+          entity: table
+          names: !!python/tuple
+          - table_collision
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      robot_mass:
+        func: &id007 !!python/name:clab.observations.state.body_mass ''
+        params:
+          entity: robot
+          names: !!python/tuple
+          - link0
+          - link1
+          - link2
+          - link3
+          - link4
+          - link5
+          - link6
+          - link7
+          - hand
+          - left_finger
+          - right_finger
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      mug_mass:
+        func: *id007
+        params:
+          entity: mug
+          names: !!python/tuple
+          - mug
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_friction:
+        func: !!python/name:clab.robots.panda.parameters.robot_joint_friction ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_armature:
+        func: !!python/name:clab.robots.panda.parameters.robot_joint_armature ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_stiffness:
+        func: !!python/name:clab.robots.panda.parameters.robot_joint_stiffness ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      joint_damping:
+        func: !!python/name:clab.robots.panda.parameters.robot_joint_damping ''
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+      handle_to_hang_target:
+        func: *id008
+        params: {}
+        noise: null
+        clip: null
+        scale: null
+        delay_min_lag: 0
+        delay_max_lag: 0
+        delay_per_env: true
+        delay_hold_prob: 0.0
+        delay_update_period: 0
+        delay_per_env_phase: true
+        history_length: 0
+        flatten_history_dim: true
+    concatenate_terms: true
+    concatenate_dim: -1
+    enable_corruption: false
+    history_length: 1
+    flatten_history_dim: true
+    nan_policy: error
+    nan_check_per_term: false
+actions:
+  panda_osc:
+    entity_name: robot
+    clip: null
+    arm_joints: !!python/tuple
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    - joint7
+    finger_joints: !!python/tuple
+    - finger_joint1
+    - finger_joint2
+    ee_body: link7
+    closed_position: 0.002
+    open_position: 0.04
+    effort_limit: 87.0
+    inertia_solver: pinv
+    inertia_rcond: 1.0e-10
+    uncouple_pos_ori: true
+    position_scale: 0.02
+    orientation_scale: 0.2
+    motion_stiffness: !!python/tuple
+    - 200.0
+    - 200.0
+    - 200.0
+    - 300.0
+    - 300.0
+    - 300.0
+    motion_damping_ratio: !!python/tuple
+    - 2.0
+    - 2.0
+    - 2.0
+    - 1.0
+    - 1.0
+    - 1.0
+    input_limit: 12.0
+    linear_velocity_limit: 1.5
+    angular_velocity_limit: 8.0
+events:
+  robot_material:
+    func: !!python/name:mjlab.envs.mdp.dr.geom.geom_friction ''
+    params:
+      ranges: !!python/tuple
+      - 0.2
+      - 1.0
+      asset_cfg:
+        name: robot
+        joint_names: null
+        joint_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        body_names: null
+        body_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        geom_names: .*_collision
+        geom_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        site_names: null
+        site_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        actuator_names: null
+        actuator_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        tendon_names: null
+        tendon_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        camera_names: null
+        camera_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        light_names: null
+        light_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        material_names: null
+        material_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        pair_names: null
+        pair_ids: !!python/object/apply:builtins.slice
+        - null
+        - null
+        - null
+        preserve_order: false
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    min_step_count_between_reset: 0
+  robot_mass:
+    func: !!python/name:clab.robots.panda.randomization.robot_mass ''
+    params:
+      scale_range: !!python/tuple
+      - 0.7
+      - 1.3
+    mode: startup
+    interval_range_s: null
+    is_global_time: false
+    min_step_count_between_reset: 0
+  reset_default:
+    func: !!python/name:mjlab.envs.mdp.events.reset_scene_to_default ''
+    params: {}
+    mode: reset
+    interval_range_s: null
+    is_global_time: false
+    min_step_count_between_reset: 0
+  reset_from_bank:
+    func: !!python/name:clab.tasks.mug_hang.resets.ResetFromBank ''
+    params:
+      path: banks/panda/train_bank.pt
+      reaching_only: false
+    mode: reset
+    interval_range_s: null
+    is_global_time: false
+    min_step_count_between_reset: 0
+seed: 0
+sim:
+  nconmax: 184
+  njmax: 704
+  contact_sensor_maxmatch: 128
+  broadphase: null
+  broadphase_filter: null
+  ls_parallel: null
+  mujoco:
+    timestep: 0.0020833333333333333
+    integrator: implicitfast
+    impratio: 5.0
+    cone: elliptic
+    jacobian: auto
+    solver: newton
+    iterations: 16
+    tolerance: 1.0e-08
+    ls_iterations: 20
+    ls_tolerance: 0.01
+    ccd_iterations: 50
+    gravity: !!python/tuple
+    - 0.0
+    - 0.0
+    - -9.81
+    disableflags: !!python/tuple []
+    enableflags: !!python/tuple []
+  nan_guard:
+    enabled: false
+    buffer_size: 100
+    output_dir: /tmp/mjlab/nan_dumps
+    max_envs_to_dump: 5
+viewer:
+  lookat: !!python/tuple
+  - 0.25
+  - 0.08
+  - 0.16
+  distance: 1.15
+  fovy: null
+  elevation: -25
+  azimuth: 130
+  origin_type: !!python/object/apply:mjlab.viewer.viewer_config.OriginType
+  - 2
+  entity_name: null
+  body_name: null
+  env_idx: 0
+  max_extra_envs: 2
+  enable_reflections: true
+  enable_shadows: true
+  height: 240
+  width: 320
+  reward_bar_max_terms: 20
+episode_length_s: 16.0
+rewards:
+  action_magnitude:
+    func: !!python/name:clab.tasks.mug_hang.mdp.action_l2 ''
+    params: {}
+    weight: -0.0001
+  action_rate:
+    func: !!python/name:clab.tasks.mug_hang.mdp.action_rate_l2 ''
+    params: {}
+    weight: -0.001
+  joint_vel:
+    func: !!python/name:clab.tasks.mug_hang.mdp.arm_velocity_l2 ''
+    params: {}
+    weight: -0.01
+  reaching:
+    func: !!python/name:clab.tasks.mug_hang.mdp.reaching_reward ''
+    params: {}
+    weight: 0.2
+  threading:
+    func: !!python/name:clab.tasks.mug_hang.mdp.threading_reward ''
+    params: {}
+    weight: 0.2
+  success:
+    func: !!python/name:clab.tasks.mug_hang.mdp.success_reward ''
+    params: {}
+    weight: 200.0
+terminations:
+  time_out:
+    func: !!python/name:mjlab.envs.mdp.terminations.time_out ''
+    params: {}
+    time_out: true
+  physics_divergence:
+    func: !!python/name:mjlab.envs.mdp.terminations.nan_detection ''
+    params: {}
+    time_out: false
+  success:
+    func: !!python/name:clab.tasks.mug_hang.mdp.StableSuccess ''
+    params:
+      stable_seconds: 0.5
+    time_out: false
+commands: {}
+curriculum: {}
+metrics:
+  supermimic_transition_capture:
+    func: !!python/name:clab.tasks.supermimic.TransitionCapture ''
+    params: {}
+    per_substep: false
+    reduce: last
+recorders: {}
+is_finite_horizon: true
+auto_reset: true
+scale_rewards_by_dt: true

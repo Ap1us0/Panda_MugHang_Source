@@ -23,7 +23,7 @@ bash scripts/panda_smoke.sh logs/panda_smoke
 | v5、v6 和 T4 | `panda` | `1` | `0.032` |
 | 运行上游 ARX5 权重 | `arx5` | `0` | 使用 ARX5 自身的控制设置 |
 
-Panda 的开爪数值是单指关节位置目标，单位为米。评测使用对应 checkpoint 的 `params/env.yaml`，默认从权重同级运行目录查找。单独取得文件时，可用 `--training-env-config` 指定。发布记录里的 checkpoint 标识与下列命令采用相同的版本口径。
+Panda 的开爪数值是单指关节位置目标，单位为米。评测默认从权重同级运行目录读取 `params/env.yaml`。独立取得 v3、PPO 或 v5 权重时，可用 `--training-env-config` 指向 [随仓库归档的训练环境配置](../../configs/panda_mughang/)；这些配置只替换了本机训练库路径。自己重训时以本次运行的 `params/env.yaml` 为准。
 
 ## 生成状态库
 
@@ -102,6 +102,7 @@ uv run --locked clab train ppo "${ppo[@]}" --resume "$PPO_449" \
 export CLAB_MUG_HANG_PREGRASP=1 CLAB_PANDA_OPEN_POS=0.032
 uv run --locked clab eval policy --task mug_hang --algorithm supermimic \
   --checkpoint checkpoints/v5/model_012500.pt --reset-bank banks/panda/test_bank_v5_32mm.pt \
+  --training-env-config configs/panda_mughang/v5_env.yaml \
   --num-envs 256 --episodes-per-type 64 --seeds 123 --split-label held_out \
   --cuda-graph-mode plain --output reports/v5_12500_test.json
 ```

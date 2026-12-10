@@ -42,6 +42,7 @@ bash scripts/panda_smoke.sh logs/panda_smoke
 - [MugHang 任务、重置库和奖励](src/clab/tasks/mug_hang/)
 - [解析运动学与操作空间控制](src/clab/controllers/)
 - [复现实验脚本](scripts/)
+- [原始训练环境配置](configs/panda_mughang/)
 - [逐局评测记录与展示](docs/panda_mughang/README.md)
 
 ## 上游与许可证
