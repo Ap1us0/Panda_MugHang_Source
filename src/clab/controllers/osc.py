@@ -151,7 +151,7 @@ class OscAction(ActionTerm):
         arm_joint_ids, _ = robot.find_joints(cfg.arm_joints, preserve_order=True)
         finger_joint_ids, _ = robot.find_joints(cfg.finger_joints, preserve_order=True)
         ee_ids, _ = robot.find_bodies(cfg.ee_body)
-        if len(arm_joint_ids) != 6 or len(finger_joint_ids) != 2 or len(ee_ids) != 1:
+        if len(arm_joint_ids) < 6 or len(finger_joint_ids) != 2 or len(ee_ids) != 1:
             raise ValueError(
                 "OSC requires six ordered arm joints, two fingers, and one end-effector body"
             )
@@ -186,7 +186,7 @@ class OscAction(ActionTerm):
             array.numpy() for array in (model.M_mulm_rowadr, model.M_mulm_col, model.M_mulm_madr)
         )
         arm_dofs = [int(dof) for dof in self._arm_dof_ids.tolist()]
-        index = [[-1] * 6 for _ in arm_dofs]
+        index = [[-1] * len(arm_dofs) for _ in arm_dofs]
         for row, dof in enumerate(arm_dofs):
             for entry in range(rowadr[dof], rowadr[dof + 1]):
                 if int(columns[entry]) in arm_dofs:
@@ -265,9 +265,11 @@ class OscAction(ActionTerm):
             & torch.isfinite(mass_matrix).flatten(1).all(-1)
             & torch.isfinite(desired_accel).all(-1)
         )
-        eye = torch.eye(6, device=self.device).expand_as(mass_matrix)
-        jac = torch.where(finite[:, None, None], jac, eye)
-        mass_matrix = torch.where(finite[:, None, None], mass_matrix, eye)
+        n_arm = len(self._arm_dof_ids)
+        eye_mass = torch.eye(n_arm, device=self.device).expand_as(mass_matrix)
+        eye_jac = torch.eye(6, n_arm, device=self.device).expand_as(jac)
+        jac = torch.where(finite[:, None, None], jac, eye_jac)
+        mass_matrix = torch.where(finite[:, None, None], mass_matrix, eye_mass)
         desired_accel = torch.where(finite[:, None], desired_accel, 0.0)
         joint_torque = operational_space_torque(
             jac,

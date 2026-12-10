@@ -36,13 +36,14 @@ from clab.robots.parallel_kinematics import DEFAULT_PROPOSAL_WORKERS
 from clab.scenes.workspace import poses_within_workspace, workspace_metadata
 from clab.tasks.rigid_resets import reloaded_hold_mask
 
+from ..pregrasp import append_pregrasp
 from .config import make_env_cfg
 from .mdp import contact_found, handle_geometry
 from .proposals import Sampler
 from .props import BRANCH_LENGTH, BRANCH_OUTER, HANDLE_ANCHOR
 from .reset_data import FIELDS, SCHEMA, SPEC, WIDTHS, bank_contract, validate_bank
 from .resets import snapshot, write_states
-from .settings import RESET_TYPES
+from .settings import COLLECTED_TYPES, RESET_TYPES
 from .variants import DEFAULT_ROBOT
 
 
@@ -215,9 +216,9 @@ def load_progress(path, expected_config):
         raise ValueError("MugHang progress state contract differs")
     states, counts, indices = value["states"], value["counts"], value["source_indices"]
     if (
-        tuple(states) != RESET_TYPES
-        or tuple(counts) != RESET_TYPES
-        or tuple(indices) != RESET_TYPES
+        tuple(states) != COLLECTED_TYPES
+        or tuple(counts) != COLLECTED_TYPES
+        or tuple(indices) != COLLECTED_TYPES
     ):
         raise ValueError("MugHang progress categories differ")
     for kind, rows in states.items():
@@ -260,7 +261,7 @@ def load_progress(path, expected_config):
         or not bool(((labels == 0) | (labels == 1)).all())
     ):
         raise ValueError("Invalid MugHang progress insertion labels")
-    for category, kind in enumerate(RESET_TYPES):
+    for category, kind in enumerate(COLLECTED_TYPES):
         stages = ("outside_tip", "threaded") if category == 3 and mixed else ("threaded",)
         total = 0
         for stage in stages:
@@ -415,7 +416,7 @@ def collect(
             if value < 1:
                 raise ValueError(f"{name} must be positive")
             setattr(cfg.sim, name, value)
-    jobs = [(i, kind, "threaded", per_type) for i, kind in enumerate(RESET_TYPES)]
+    jobs = [(i, kind, "threaded", per_type) for i, kind in enumerate(COLLECTED_TYPES)]
     if insertion_per_stage is not None:
         jobs[-1:] = [
             (3, RESET_TYPES[3], "outside_tip", insertion_per_stage),
@@ -474,16 +475,16 @@ def collect(
                     raise ValueError("MugHang progress changed historical source subtype labels")
     started = perf_counter()
     sampler = Sampler(seed, workers=proposal_workers)
-    collected = {kind: {field: [] for field in FIELDS} for kind in RESET_TYPES}
-    counts = dict.fromkeys(RESET_TYPES, 0)
+    collected = {kind: {field: [] for field in FIELDS} for kind in COLLECTED_TYPES}
+    counts = dict.fromkeys(COLLECTED_TYPES, 0)
     insertion_labels = []
-    source_indices = {kind: [] for kind in RESET_TYPES}
+    source_indices = {kind: [] for kind in COLLECTED_TYPES}
     reuse_counts = {}
-    candidates_count = dict.fromkeys(RESET_TYPES, 0)
-    proposal_attempts = dict.fromkeys(RESET_TYPES, 0)
+    candidates_count = dict.fromkeys(COLLECTED_TYPES, 0)
+    proposal_attempts = dict.fromkeys(COLLECTED_TYPES, 0)
     timings = {
         kind: {"proposal_seconds": 0.0, "physics_seconds": 0.0, "postsettle_seconds": 0.0}
-        for kind in RESET_TYPES
+        for kind in COLLECTED_TYPES
     }
     stages = {
         f"{kind}/{stage}": {
@@ -1003,6 +1004,11 @@ def collect(
         bank, torch.tensor(sampler.limits, dtype=torch.float32), criteria.finger_upper_tolerance
     )
     bank["provenance"]["finger_position_projection"]["projected_contact_hold_revalidated"] = True
+    if len(RESET_TYPES) > len(COLLECTED_TYPES):
+        bank = append_pregrasp(
+            bank, "mug_hang", seed=seed, device=device, cuda_graph_mode=cuda_graph_mode
+        )
+        counts[RESET_TYPES[-1]] = len(bank["states"][RESET_TYPES[-1]]["joint_pos"])
     validate_bank(bank, model=sampler.model)
     atomic_save(bank, output)
     print(f"Saved {output}: {counts}", flush=True)

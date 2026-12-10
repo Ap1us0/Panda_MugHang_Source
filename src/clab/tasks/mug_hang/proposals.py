@@ -254,18 +254,26 @@ class Sampler:
     def _grasp_branch(self, mug_pose, tree_pose, roll, jaw_turn):
         point, quat = rim_grasp_pose(mug_pose, roll, jaw_turn)
         arm = None
+        n_arm = len(DEFAULT_ROBOT.arm_joints)
+        initial = (
+            (0, 1.7, 1.3, -1, 0, 0)
+            if DEFAULT_ROBOT.name == "arx5"
+            else DEFAULT_ROBOT.home[:n_arm]
+        )
         for attempt in range(3):
             seed = (
-                np.array((0, 1.7, 1.3, -1, 0, 0))
+                np.array(initial, dtype=float)
                 if attempt == 0
-                else self.rng.uniform(self.limits[:6, 0], self.limits[:6, 1])
+                else self.rng.uniform(self.limits[:n_arm, 0], self.limits[:n_arm, 1])
             )
             arm = self.ik.solve(point, quat, seed)
             if arm is not None:
                 break
         if arm is None:
             return None
-        q = np.concatenate((arm, (0.044, 0.044)))
+        search_limit = 0.044 if DEFAULT_ROBOT.name == "arx5" else 0.032
+        open_pos = min(float(self.limits[n_arm, 1]), search_limit)
+        q = np.concatenate((arm, (open_pos, open_pos)))
         self.forward(q, mug_pose, tree_pose)
         if self.contacts()[0] & set(self.fingers):
             # A finger already inside the cup wall is not a free search bound.
@@ -275,13 +283,13 @@ class Sampler:
         # Centre the two mechanically symmetric fingers at actual first contacts.
         apertures = []
         for index, finger in enumerate(self.fingers):
-            q[-2:] = 0.044
-            hi = 0.044
+            q[-2:] = open_pos
+            hi = open_pos
             # Geometric centering uses the physical joint interval, not the
             # binary controller's 2 mm target. The final symmetric grasp below
             # must still contact both sides at or above that control target.
-            for lo in np.linspace(0.044, self.limits[6 + index, 0], 65)[1:]:
-                q[6 + index] = lo
+            for lo in np.linspace(open_pos, self.limits[n_arm + index, 0], 65)[1:]:
+                q[n_arm + index] = lo
                 self.forward(q, mug_pose, tree_pose)
                 if finger in self.contacts()[0]:
                     break
@@ -291,30 +299,30 @@ class Sampler:
             # The cup is hollow: contact is not globally monotonic in opening.
             # Refine only the first contact bracket reached from a free opening.
             for _ in range(13):
-                q[6 + index] = (lo + hi) / 2
+                q[n_arm + index] = (lo + hi) / 2
                 self.forward(q, mug_pose, tree_pose)
                 if finger in self.contacts()[0]:
-                    lo = q[6 + index]
+                    lo = q[n_arm + index]
                 else:
-                    hi = q[6 + index]
+                    hi = q[n_arm + index]
             apertures.append(lo)
-        q[-2:] = 0.044
+        q[-2:] = open_pos
         self.forward(q, mug_pose, tree_pose)
         frame = self.data.site_xmat[self.ik.site_id].reshape(3, 3)
         point = (
             self.data.site_xpos[self.ik.site_id] + 0.5 * (apertures[0] - apertures[1]) * frame[:, 1]
         )
         centred = self.ik.solve(
-            point, quaternion(frame), q[:6], position_tolerance=1e-5, angle_tolerance=1e-4
+            point, quaternion(frame), q[:n_arm], position_tolerance=1e-5, angle_tolerance=1e-4
         )
         if centred is None:
             return None
-        q[:6] = centred
-        q[-2:] = 0.044
+        q[:n_arm] = centred
+        q[-2:] = open_pos
         self.forward(q, mug_pose, tree_pose)
         if self.contacts()[0] & set(self.fingers):
             return None
-        lo, hi = 0.002, 0.044
+        lo, hi = 0.002, open_pos
         for _ in range(13):
             q[-2:] = (lo + hi) / 2
             self.forward(q, mug_pose, tree_pose)
@@ -369,10 +377,11 @@ class Sampler:
         )[1:]:
             target_mug = threaded_mug_pose(tree_pose, anchor_x)
             point = start_point + target_mug[:3] - mug_pose[:3]
-            solution = self.ik.solve(point, target_quat, previous[:6])
+            n_arm = len(DEFAULT_ROBOT.arm_joints)
+            solution = self.ik.solve(point, target_quat, previous[:n_arm])
             if solution is None:
                 return False
-            previous[:6] = solution
+            previous[:n_arm] = solution
             self.forward(previous, target_mug, tree_pose)
             if not self.contacts()[1]:
                 return False
@@ -422,7 +431,9 @@ class Sampler:
             return None
         if category == 0:
             for _ in range(80):
-                q = np.r_[self.rng.uniform(self.limits[:6, 0], self.limits[:6, 1]), 0.044, 0.044]
+                n_arm = len(DEFAULT_ROBOT.arm_joints)
+                open_pos = float(self.limits[n_arm, 1])
+                q = np.r_[self.rng.uniform(self.limits[:n_arm, 0], self.limits[:n_arm, 1]), open_pos, open_pos]
                 self.forward(q, mug_pose, tree_pose)
                 touching, safe = self.contacts()
                 if (
@@ -436,7 +447,7 @@ class Sampler:
                 return None
         return {
             "joint_pos": grasp,
-            "joint_vel": np.zeros(8),
+            "joint_vel": np.zeros(len(DEFAULT_ROBOT.joints)),
             "mug_pose": mug_pose,
             "mug_vel": np.zeros(6),
             "tree_pose": tree_pose,

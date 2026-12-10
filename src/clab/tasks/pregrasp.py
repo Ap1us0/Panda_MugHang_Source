@@ -150,7 +150,54 @@ class DrawerPregrasp:
         return result
 
 
-TASKS = {"square": SquarePregrasp, "drawer": DrawerPregrasp}
+class MugHangPregrasp:
+    task = "mug_hang"
+    object_name = "mug"
+    source_index = 1  # ObjectRestingEEGrasped
+    paired = False
+
+    def __init__(self):
+        from .mug_hang import config, resets
+        from .mug_hang.settings import RESET_TYPES
+        from .mug_hang.variants import DEFAULT_ROBOT
+
+        self.make_env_cfg, self.resets = config.make_env_cfg, resets
+        self.robot = DEFAULT_ROBOT
+        self.name = RESET_TYPES[-1]
+
+    def default_config(self) -> PregraspConfig:
+        # MUG_GRASP_POINT sits 1.06 cm below the top edge of the rim; rise straight
+        # up by 2.5 cm before any lateral motion so open 32 mm fingers clear the rim.
+        return PregraspConfig(
+            rise_range=(0.02, 0.065),
+            clearance=0.025,
+            lateral=0.01,
+            min_finger_opening=0.028,
+        )
+
+    def configure(self, cfg):
+        cfg.terminations.pop("success", None)
+
+    def touching(self, env):
+        return _contact(env, "mug_robot_contact") | _contact(env, "mug_tree_contact")
+
+    def wrong(self, env):
+        return torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
+
+    def above(self, grip, obj_pos, obj_quat, config):
+        from .mug_hang.props import MUG_GRASP_POINT
+
+        rim = obj_pos + quat_apply(obj_quat, obj_pos.new_tensor(MUG_GRASP_POINT).expand_as(obj_pos))
+        offset = grip - rim
+        return (offset[:, :2].norm(dim=-1) <= math.sqrt(2) * config.lateral + 0.015) & (
+            offset[:, 2] >= config.rise_range[0] / 2
+        )
+
+    def rows(self, env, source):
+        return self.resets.snapshot(env)
+
+
+TASKS = {"square": SquarePregrasp, "drawer": DrawerPregrasp, "mug_hang": MugHangPregrasp}
 
 
 def _attempt(env, spec, source, generator, config, limits):
@@ -231,8 +278,8 @@ def append_pregrasp(
     paired banks (Drawer) derive one row per trajectory and drop every trajectory whose
     row fails all attempts from every category and the witness list.
     """
-    config = config or PregraspConfig()
     spec = TASKS[task]()
+    config = config or (spec.default_config() if hasattr(spec, "default_config") else PregraspConfig())
     states = bank["states"]
     names = list(states)
     if spec.name in states:

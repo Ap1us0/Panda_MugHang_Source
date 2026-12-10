@@ -13,6 +13,7 @@ from clab.controllers.torch_kinematics import quat_apply, quat_inverse, six_to_q
 from clab.tasks.supermimic import RigidObjectAdapter, RigidObjectMDP
 from clab.tensors import constant
 
+from .variants import DEFAULT_ROBOT
 from .props import (
     BRANCH_INNER,
     BRANCH_LENGTH,
@@ -31,7 +32,7 @@ class MugHangMDP(RigidObjectMDP):
     task = "mug_hang"
     object_name = "mug"
     target_name = "tree"
-    actor_widths = (6, 7, 8, 6, 6, 6, 3)
+    actor_widths = (6, 7, len(DEFAULT_ROBOT.joints), 6, 6, 6, 3)
     reward_mode = "imagined_endpoint_handle_geometry_speed_release_shaped"
     # Rim grasps hold each finger at 0.002-0.006 m; the wall is thin.
     held_width = 0.003

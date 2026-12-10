@@ -61,7 +61,7 @@ def physical_links(model, joint_ids, root_body, end_body):
     """Extract the compiled arm chain from the robot base to the end-effector body."""
     from clab.controllers.serial_chain import SerialLinkCfg
 
-    if len(joint_ids) != 6:
+    if len(joint_ids) < 6:
         raise ValueError("Physical reward FK requires six explicitly ordered arm joints")
     links, parent = [], int(root_body)
     for joint_id in joint_ids:
@@ -232,6 +232,7 @@ class RigidObjectMDP:
         self.state = state_fields
         self.context = context_fields
         self.physical_links = physical_links
+        self.n_arm = len(physical_links)
         self.grasp_offset = tuple(grasp_offset)
         self.position_scale, self.orientation_scale = (
             float(position_scale),
@@ -375,12 +376,12 @@ class RigidObjectMDP:
 
     def _released(self, s):
         """Both finger joints opened past ``release_opening``; contact is not modelled."""
-        fingers = self.state.get(s, "robot_q")[:, 6:8] - self.release_opening
+        fingers = self.state.get(s, "robot_q")[:, self.n_arm:] - self.release_opening
         return self._gate(fingers, self.release_temperature).prod(-1)
 
     def _release_progress(self, s):
         """Mean finger opening fraction from the held width to ``release_opening``."""
-        fingers = self.state.get(s, "robot_q")[:, 6:8]
+        fingers = self.state.get(s, "robot_q")[:, self.n_arm:]
         opening = (fingers - self.held_width) / (self.release_opening - self.held_width)
         return opening.clamp(0, 1).mean(-1)
 
@@ -398,7 +399,7 @@ class RigidObjectMDP:
         return {
             "action_magnitude": a.square().sum(-1).clamp_max(1e4),
             "action_rate": (a - g(s, "previous_action")).square().sum(-1).clamp_max(1e4),
-            "joint_vel": g(s1, "robot_dq")[:, :6].square().sum(-1).clamp_max(1e4),
+            "joint_vel": g(s1, "robot_dq")[:, :self.n_arm].square().sum(-1).clamp_max(1e4),
         }
 
     def action_bound_cost(self, a):
@@ -428,7 +429,7 @@ class RigidObjectMDP:
     def physical_tool(self, s, c):
         """World grasp point and link6 orientation from the arm joints."""
         position, quaternion = serial_chain_fk(
-            self.state.get(s, "robot_q")[:, :6], self.physical_links
+            self.state.get(s, "robot_q")[:, :self.n_arm], self.physical_links
         )
         position = position + quat_apply(
             quaternion, constant(s, self.grasp_offset).expand_as(position)
@@ -467,7 +468,7 @@ class RigidObjectMDP:
     def observe(self, s, c):
         g, h = self.state.get, self.context.get
         joints = g(s, "robot_q")
-        ee_local, ee_quat_local = serial_chain_fk(joints[:, :6], self.physical_links)
+        ee_local, ee_quat_local = serial_chain_fk(joints[:, :self.n_arm], self.physical_links)
         base_pos, base_quat = h(c, "base_position"), six_to_quat(h(c, "base_rotation"))
         ee_pos = base_pos + quat_apply(base_quat, ee_local)
         ee_quat = quat_mul(base_quat, ee_quat_local)
@@ -645,10 +646,11 @@ class RigidObjectAdapter:
         )
         self.geom_ids = [model.geom(name).id for name in geom_names]
         obj = self.mdp_class.object_name
+        n_joints = len(robot_binding.joints)
         state = Fields(
             [
-                ("robot_q", 8),
-                ("robot_dq", 8),
+                ("robot_q", n_joints),
+                ("robot_dq", n_joints),
                 (f"{obj}_position", 3),
                 (f"{obj}_rotation", 6),
                 (f"{obj}_velocity", 6),
@@ -671,9 +673,9 @@ class RigidObjectAdapter:
                 ("body_mass", len(bodies)),
                 ("body_inertia", 3 * len(bodies)),
                 ("geom_friction", 3 * len(geom_names)),
-                ("dof_armature", 8),
-                ("dof_damping", 8),
-                ("dof_frictionloss", 8),
+                ("dof_armature", n_joints),
+                ("dof_damping", n_joints),
+                ("dof_frictionloss", n_joints),
             ]
         )
         self.state, self.context = state, context
@@ -837,7 +839,8 @@ class RigidObjectAdapter:
         predicted = self.mdp.observe(state, context)
         if not bool(torch.isfinite(predicted).all() & torch.isfinite(reference).all()):
             raise RuntimeError(f"Non-finite analytic/native {name} actor observation")
-        rotation_slices = (slice(3, 6), slice(24, 27), slice(30, 33), slice(36, 39))
+        j_end = 13 + self.mdp.actor_widths[2]
+        rotation_slices = (slice(3, 6), slice(j_end + 3, j_end + 6), slice(j_end + 9, j_end + 12), slice(j_end + 15, j_end + 18))
         predicted_rotations = torch.stack([predicted[:, part] for part in rotation_slices], 1)
         reference_rotations = torch.stack([reference[:, part] for part in rotation_slices], 1)
         raw_rotvec_max = float((predicted_rotations - reference_rotations).abs().max())
